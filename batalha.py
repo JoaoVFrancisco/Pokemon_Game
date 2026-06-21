@@ -3,14 +3,6 @@ from pokemons import moves as golpes
 from efetividade import tipos
 import random as r
 
-
-# def calcular_dano(atacante, defensor, golpe):
-#     poder = golpes[golpe]['poder']
-
-#     dano = ((atacante["ataque"] * poder) / defensor["defesa"])
-
-#     return int(dano)
-
 def calcular_efetividade(tipo_golpe, tipos_defensor):
     multi = 1
 
@@ -20,7 +12,6 @@ def calcular_efetividade(tipo_golpe, tipos_defensor):
             multi *= tipos[tipo].get(tipo_golpe, 1)
 
     return multi
-
 
 def calcular_dano(atacante, defensor, golpe):                  
     poder = golpes[golpe]['poder']
@@ -32,11 +23,13 @@ def calcular_dano(atacante, defensor, golpe):
     chance_acerto = precisao - evasao
     rolagem = r.randint(1, 100)
     mod = 0.85
-    # mod vai veficar também stab e fraquezas e tudo é multiplicado ali 
-    # ou seja é stab*tipagem*0.85 os dois só aparecem se forem vdd
-
 
     multiplicador = calcular_efetividade(tipo_golpe, defensor["tipagem"])
+    stab = 1.5
+    if tipo_golpe in atacante["tipagem"]:
+        stab = 1.5
+    else:
+        stab = 1
 
     if rolagem <= chance_acerto:
         if categoria == "fisico":
@@ -51,7 +44,7 @@ def calcular_dano(atacante, defensor, golpe):
          dano = 0
          print(f"{golpe} errou!!!")
 
-    dano *= multiplicador
+    dano *= multiplicador * stab
 
     return int(dano), multiplicador
 
@@ -60,7 +53,7 @@ def mostraEfetividade(multiplicador):
         print("Não teve efeito!")
     elif multiplicador >= 2:
         print("É super efetivo!")
-    elif multiplicador < 1:
+    elif multiplicador <= 1:
         print("Não é muito efetivo!")
 
 modo_jogo = input("Quer jogar contra bot ou player? ")
@@ -104,6 +97,7 @@ if modo_jogo == "bot":
         if ataque in player_1['moves']:
             print(f"Player 1 escolheu {ataque}")
 
+# wuba luba dup dup
         else:
             print(f"\n {ataque}, não existe na tabela de golpes")
         
@@ -174,7 +168,7 @@ elif modo_jogo  == "player":
         print(F"{nome_pokemon_2} - HP {player_2['vida']}")
 
         for move in player_1["moves"]:
-            print(F"\n-", move)
+            print(F"-", move)
 
         ataque_p1 = input("\nPlayer 1 - Qual ataque você escolhe? ")
         if ataque_p1 in player_1['moves']:
@@ -184,7 +178,7 @@ elif modo_jogo  == "player":
             print(f"\n {ataque_p1}, não existe na tabela de golpes")
 
         for move in player_2["moves"]:
-            print(F"\n-", move)    
+            print(F"-", move)    
 
         ataque_p2 = input("\nPlayer 2 - Qual ataque você escolhe? ")
         if ataque_p2 in player_2["moves"]:

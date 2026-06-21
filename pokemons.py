@@ -194,7 +194,7 @@ Pokemons = {
         "sp_ataque": 45,
         "sp_defesa": 100,
         "velocidade": 90,
-        "moves": ["Brick break","x-scissor","arial ace","stone edge"],
+        "moves": ["brick break","x-scissor","arial ace","stone edge"],
         "evasao": 0
         },
     "Galvantula": {
@@ -242,7 +242,7 @@ Pokemons = {
         "evasao": 0
         },
     "Glimora": {
-        "tipagem": ['pedra', 'venenoso'],
+        "tipagem": ['pedra', 'veneno'],
         "vida": 143,
         "ataque": 60,
         "defesa": 95,
@@ -414,7 +414,7 @@ Pokemons = {
         "sp_ataque": 60,
         "sp_defesa": 60,
         "velocidade": 55,
-        "moves": ["iron head","play rough","crunch","Brick break"],
+        "moves": ["iron head","play rough","crunch","brick break"],
         "evasao": 0
         },
     "granbull": {
@@ -503,11 +503,11 @@ moves = {
         "categoria" : "fisico",
         "tipo": "fada"
     },
-    "Giga drain" : {
+    "giga drain" : {
         "poder" : 75,
         "precisao": 100,
         "categoria" : "especial",
-        "tipo": "grama"
+        "tipo": "planta"
     },
     "slug bomb" : {
         "poder" : 90,
@@ -525,13 +525,13 @@ moves = {
         "poder" : 60,
         "precisao": 999,
         "categoria" : "especial",
-        "tipo": "grama"
+        "tipo": "planta"
     },
     "energ ball" : {
         "poder" : 90,
         "precisao": 100,
         "categoria" : "especial",
-        "tipo": "grama"
+        "tipo": "planta"
     },
     "dragon pulse" : {
         "poder" : 85,
@@ -561,7 +561,7 @@ moves = {
         "poder" : 90,
         "precisao": 100,
         "categoria" : "fisico",
-        "tipo": "grama"
+        "tipo": "planta"
     },
     "poison jab" : {
         "poder" : 80,
